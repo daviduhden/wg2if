@@ -257,6 +257,8 @@ Review weekly Actions updates in `.github/dependabot.yml` against upstream
 release tags and keep each full SHA and version comment in sync.
 Keep the manual validation job within its 15-minute budget. Repeated
 dispatches at the same commit supersede earlier validation runs.
+Keep WireGuard keys and generated interface files
+out of version control. Test ignore rules with synthetic file names.
 
 ## GitHub Actions pin maintenance
 

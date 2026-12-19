@@ -1,0 +1,4 @@
+/*.conf
+hostname.wg*
+*.key
+*.psk
