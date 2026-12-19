@@ -249,6 +249,11 @@ unrelated changes instead of hiding them.
 6. Run `git diff --check`, review the full diff, and report verification,
    synchronization status, and any system-level step left to the operator.
 
+## Security maintenance
+
+Keep the private report link in `.github/SECURITY.md` and the issue chooser
+aligned. Verify private reporting in GitHub before changing either link.
+
 ## GitHub Actions pin maintenance
 
 The only workflow is `.github/workflows/agent-knowledge-validation.yml`.
