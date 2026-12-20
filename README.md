@@ -76,7 +76,9 @@ generated.
 `AllowedIPs` entries produce `!route add ... -iface $if` commands. An
 endpoint produces a host route through the local default gateway. The
 gateway is captured when the script runs, not when the file is applied at
-boot.
+boot. Failed queries are discarded even if they printed a gateway.
+If no query succeeds for a family, endpoint routes for that family
+are omitted with one warning. Allowed-IP routes are unaffected.
 
 The script does not replace the default route. An `AllowedIPs` entry of
 `0.0.0.0/0` or `::/0` is added like any other prefix and may conflict with

@@ -33,7 +33,9 @@ Key facts:
 
 - `get_default_gateway` runs `/sbin/route -n get ...` without a shell,
   selects the IPv4 or IPv6 default, validates the returned gateway, and
-  caches the result per address family.
+  caches the result per address family. Discard output on read or
+  child failure before parsing it. Test the IPv6 fallback with a stub
+  that prints a valid gateway and exits unsuccessfully on the first try.
 - The gateway is captured when the script runs, not when the file is
   applied at boot.
 - If no default gateway is found, the script warns on stderr, omits the

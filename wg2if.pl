@@ -477,9 +477,24 @@ sub run_route {
         exit 127;
     }
 
+    return read_route_output($fh);
+}
+
+# Accept only complete output from a successful child.
+sub read_route_output {
+    my ($fh) = @_;
     my $output = '';
-    $output .= $_ while <$fh>;
-    close $fh;
+    while (1) {
+        my $n = read $fh, my $chunk, 4096;
+        unless ( defined $n ) {
+            close $fh;
+            return '';
+        }
+        last unless $n;
+        $output .= $chunk;
+    }
+    # Even a complete gateway line is unusable if route failed.
+    close $fh or return '';
 
     return $output;
 }
@@ -611,4 +626,5 @@ sub main {
     render_config($cfg);
 }
 
-main();
+main() unless caller;
+1;

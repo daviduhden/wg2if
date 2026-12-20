@@ -179,8 +179,9 @@ git diff --check                  # whitespace/error check
 git status --short                # inspect the working tree
 ```
 
-There is no `make`, `prove` suite, package build, installer, or repository
-lint target. Do not invent one in documentation. `perl -c` is a static
+Run `prove t/route.t` for the pipe regression with synthetic child
+output. It never calls route(8). There is no build or install target.
+`perl -c` is a static
 syntax check, not a test run. Generating output is not the same as applying
 it. Real validation on OpenBSD means running `/etc/netstart`, which is a
 system change and is outside the scope of agent tasks unless the user
